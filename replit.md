@@ -31,9 +31,9 @@ Preferred communication style: Simple, everyday language.
 - **Responsive Design**: Mobile-first design with progressive enhancement
 
 ### Data Model
-- **Medical Facilities**: Comprehensive facility data with multilingual names, addresses, coordinates, operating hours, and facility types
-- **Regions**: Administrative divisions of Uzbekistan with localized names and coordinates
-- **Distance Calculation**: Real-time distance computation between user location and facilities
+- **Medical Facilities**: Comprehensive facility data for all 12 regions with multilingual names, addresses, coordinates, operating hours, and facility types (hospitals, clinics, emergency centers)
+- **Regions**: All 12 administrative divisions of Uzbekistan (Tashkent, Andijon, Buxoro, Farg'ona, Jizzax, Xorazm, Namangan, Navoiy, Qashqadaryo, Samarqand, Sirdaryo, Surxondaryo) with localized names and coordinates
+- **Distance Calculation**: Real-time distance computation between user location and facilities using Haversine formula
 
 ### User Experience Flow
 1. Language selection with persistent storage
