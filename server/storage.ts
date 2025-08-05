@@ -379,6 +379,333 @@ export class MemStorage implements IStorage {
         address: "Al-Hakim At-Termizi Street, 6, Termez",
         latitude: 37.9450, longitude: 67.5850, region: "surxondaryo", type: "hospital",
         phone: "+998762298765", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Termiz tez yordam shifoxonasi", 
+        nameRu: "Термезская станция скорой помощи", 
+        nameEn: "Termez Emergency Medical Station",
+        name: "Termez Emergency Medical Station",
+        addressUz: "Amir Temur ko'chasi, 35, Termiz", 
+        addressRu: "ул. Амира Тимура, 35, Термез", 
+        addressEn: "Amir Temur Street, 35, Termez",
+        address: "Amir Temur Street, 35, Termez",
+        latitude: 37.9380, longitude: 67.5720, region: "surxondaryo", type: "emergency",
+        phone: "+998762333444", isOpen24Hours: "true", openingHours: "24/7", status: "open"
+      },
+      {
+        nameUz: "Boysun tuman kasalxonasi", 
+        nameRu: "Байсунская районная больница", 
+        nameEn: "Boysun District Hospital",
+        name: "Boysun District Hospital",
+        addressUz: "Markaziy ko'cha, 8, Boysun", 
+        addressRu: "Центральная ул., 8, Байсун", 
+        addressEn: "Central Street, 8, Boysun",
+        address: "Central Street, 8, Boysun",
+        latitude: 38.2050, longitude: 67.2100, region: "surxondaryo", type: "hospital",
+        phone: "+998762445566", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      // Additional facilities for Tashkent region
+      {
+        nameUz: "Respublika yurak-qon tomir kasalliklari markazi", 
+        nameRu: "Республиканский центр кардиологии", 
+        nameEn: "Republican Center of Cardiology",
+        name: "Republican Center of Cardiology",
+        addressUz: "Mirobod ko'chasi, 4, Toshkent", 
+        addressRu: "ул. Миробод, 4, Ташкент", 
+        addressEn: "Mirobod Street, 4, Tashkent",
+        address: "Mirobod Street, 4, Tashkent",
+        latitude: 41.2950, longitude: 69.2450, region: "tashkent", type: "hospital",
+        phone: "+998712441122", isOpen24Hours: "true", openingHours: "24/7", status: "open"
+      },
+      {
+        nameUz: "Toshkent shahar 3-poliklinikasi", 
+        nameRu: "3-я городская поликлиника Ташкента", 
+        nameEn: "Tashkent City Polyclinic #3",
+        name: "Tashkent City Polyclinic #3",
+        addressUz: "Chilonzor tumani, 15-kvartal", 
+        addressRu: "Чиланзарский район, 15 квартал", 
+        addressEn: "Chilanzar District, 15th Quarter",
+        address: "Chilanzar District, 15th Quarter",
+        latitude: 41.2750, longitude: 69.2050, region: "tashkent", type: "clinic",
+        phone: "+998712556677", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Respublika neyrojarrohlik markazi", 
+        nameRu: "Республиканский центр нейрохирургии", 
+        nameEn: "Republican Center of Neurosurgery",
+        name: "Republican Center of Neurosurgery",
+        addressUz: "Qorasu ko'chasi, 12, Toshkent", 
+        addressRu: "ул. Карасу, 12, Ташкент", 
+        addressEn: "Qorasu Street, 12, Tashkent",
+        address: "Qorasu Street, 12, Tashkent",
+        latitude: 41.3200, longitude: 69.2900, region: "tashkent", type: "hospital",
+        phone: "+998712667788", isOpen24Hours: "false", openingHours: "08:00-20:00", status: "open"
+      },
+
+      // Additional facilities for Andijon region
+      {
+        nameUz: "Andijon shahar tez yordam shifoxonasi", 
+        nameRu: "Андижанская городская станция скорой помощи", 
+        nameEn: "Andijan City Emergency Medical Station",
+        name: "Andijan City Emergency Medical Station",
+        addressUz: "Navoiy ko'chasi, 55, Andijon", 
+        addressRu: "ул. Навои, 55, Андижан", 
+        addressEn: "Navoiy Street, 55, Andijan",
+        address: "Navoiy Street, 55, Andijan",
+        latitude: 40.7850, longitude: 72.3400, region: "andijon", type: "emergency",
+        phone: "+998742333555", isOpen24Hours: "true", openingHours: "24/7", status: "open"
+      },
+      {
+        nameUz: "Xonobod tuman kasalxonasi", 
+        nameRu: "Ханабадская районная больница", 
+        nameEn: "Khanabad District Hospital",
+        name: "Khanabad District Hospital",
+        addressUz: "Amir Temur ko'chasi, 18, Xonobod", 
+        addressRu: "ул. Амира Тимура, 18, Ханабад", 
+        addressEn: "Amir Temur Street, 18, Khanabad",
+        address: "Amir Temur Street, 18, Khanabad",
+        latitude: 40.9200, longitude: 72.1000, region: "andijon", type: "hospital",
+        phone: "+998742445566", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Qo'rg'ontepa tuman poliklinikasi", 
+        nameRu: "Кургантепинская районная поликлиника", 
+        nameEn: "Qurghontepa District Polyclinic",
+        name: "Qurghontepa District Polyclinic",
+        addressUz: "Mustaqillik ko'chasi, 32, Qo'rg'ontepa", 
+        addressRu: "ул. Мустакиллик, 32, Кургантепа", 
+        addressEn: "Mustaqillik Street, 32, Qurghontepa",
+        address: "Mustaqillik Street, 32, Qurghontepa",
+        latitude: 40.8300, longitude: 72.7500, region: "andijon", type: "clinic",
+        phone: "+998742556677", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      // Additional facilities for other regions
+      {
+        nameUz: "Buxoro shahar 2-son poliklinikasi", 
+        nameRu: "2-я городская поликлиника Бухары", 
+        nameEn: "Bukhara City Polyclinic #2",
+        name: "Bukhara City Polyclinic #2",
+        addressUz: "Ibn Sino ko'chasi, 25, Buxoro", 
+        addressRu: "ул. Ибн Сино, 25, Бухара", 
+        addressEn: "Ibn Sino Street, 25, Bukhara",
+        address: "Ibn Sino Street, 25, Bukhara",
+        latitude: 39.7700, longitude: 64.4200, region: "buxoro", type: "clinic",
+        phone: "+998652334455", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+      {
+        nameUz: "Kogon shahar kasalxonasi", 
+        nameRu: "Каганская городская больница", 
+        nameEn: "Kogon City Hospital",
+        name: "Kogon City Hospital",
+        addressUz: "Sharq ko'chasi, 14, Kogon", 
+        addressRu: "ул. Шарк, 14, Каган", 
+        addressEn: "Sharq Street, 14, Kogon",
+        address: "Sharq Street, 14, Kogon",
+        latitude: 39.7200, longitude: 64.5600, region: "buxoro", type: "hospital",
+        phone: "+998652445566", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+
+      {
+        nameUz: "Farg'ona shahar 2-poliklinikasi", 
+        nameRu: "2-я городская поликлиника Ферганы", 
+        nameEn: "Fergana City Polyclinic #2",
+        name: "Fergana City Polyclinic #2",
+        addressUz: "Al-Farg'oniy ko'chasi, 45, Farg'ona", 
+        addressRu: "ул. Аль-Фергани, 45, Фергана", 
+        addressEn: "Al-Ferghani Street, 45, Fergana",
+        address: "Al-Ferghani Street, 45, Fergana",
+        latitude: 40.3750, longitude: 71.7950, region: "fargona", type: "clinic",
+        phone: "+998732334455", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+      {
+        nameUz: "Quva tuman kasalxonasi", 
+        nameRu: "Кувинская районная больница", 
+        nameEn: "Quva District Hospital",
+        name: "Quva District Hospital",
+        addressUz: "Markaziy ko'cha, 22, Quva", 
+        addressRu: "Центральная ул., 22, Кува", 
+        addressEn: "Central Street, 22, Quva",
+        address: "Central Street, 22, Quva",
+        latitude: 40.5200, longitude: 72.0500, region: "fargona", type: "hospital",
+        phone: "+998732445566", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+
+      {
+        nameUz: "Zarafshon shahar kasalxonasi", 
+        nameRu: "Зарафшанская городская больница", 
+        nameEn: "Zarafshan City Hospital",
+        name: "Zarafshan City Hospital",
+        addressUz: "Mustaqillik ko'chasi, 28, Zarafshon", 
+        addressRu: "ул. Мустакиллик, 28, Зарафшан", 
+        addressEn: "Mustaqillik Street, 28, Zarafshan",
+        address: "Mustaqillik Street, 28, Zarafshan",
+        latitude: 41.5800, longitude: 64.2000, region: "navoiy", type: "hospital",
+        phone: "+998643334455", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Qiziltepa tuman poliklinikasi", 
+        nameRu: "Кызылтепинская районная поликлиника", 
+        nameEn: "Qiziltepa District Polyclinic",
+        name: "Qiziltepa District Polyclinic",
+        addressUz: "Tinchlik ko'chasi, 12, Qiziltepa", 
+        addressRu: "ул. Тинчлик, 12, Кызылтепа", 
+        addressEn: "Tinchlik Street, 12, Qiziltepa",
+        address: "Tinchlik Street, 12, Qiziltepa",
+        latitude: 40.3000, longitude: 65.1500, region: "navoiy", type: "clinic",
+        phone: "+998643445566", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      // More facilities for remaining regions
+      {
+        nameUz: "Xiva shahar kasalxonasi", 
+        nameRu: "Хивинская городская больница", 
+        nameEn: "Khiva City Hospital",
+        name: "Khiva City Hospital",
+        addressUz: "Amir Temur ko'chasi, 8, Xiva", 
+        addressRu: "ул. Амира Тимура, 8, Хива", 
+        addressEn: "Amir Temur Street, 8, Khiva",
+        address: "Amir Temur Street, 8, Khiva",
+        latitude: 41.3775, longitude: 60.3619, region: "xorazm", type: "hospital",
+        phone: "+998623334455", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Bog'ot tuman poliklinikasi", 
+        nameRu: "Багатская районная поликлиника", 
+        nameEn: "Bog'ot District Polyclinic",
+        name: "Bog'ot District Polyclinic",
+        addressUz: "Markaziy ko'cha, 15, Bog'ot", 
+        addressRu: "Центральная ул., 15, Багат", 
+        addressEn: "Central Street, 15, Bog'ot",
+        address: "Central Street, 15, Bog'ot",
+        latitude: 41.1800, longitude: 60.8500, region: "xorazm", type: "clinic",
+        phone: "+998623445566", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      {
+        nameUz: "Pop tuman kasalxonasi", 
+        nameRu: "Папская районная больница", 
+        nameEn: "Pop District Hospital",
+        name: "Pop District Hospital",
+        addressUz: "Guliston ko'chasi, 18, Pop", 
+        addressRu: "ул. Гулистон, 18, Пап", 
+        addressEn: "Guliston Street, 18, Pop",
+        address: "Guliston Street, 18, Pop",
+        latitude: 40.8600, longitude: 71.1200, region: "namangan", type: "hospital",
+        phone: "+998692445566", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Chust tuman poliklinikasi", 
+        nameRu: "Чустская районная поликлиника", 
+        nameEn: "Chust District Polyclinic",
+        name: "Chust District Polyclinic",
+        addressUz: "Tinchlik ko'chasi, 22, Chust", 
+        addressRu: "ул. Тинчлик, 22, Чуст", 
+        addressEn: "Tinchlik Street, 22, Chust",
+        address: "Tinchlik Street, 22, Chust",
+        latitude: 41.0100, longitude: 71.2300, region: "namangan", type: "clinic",
+        phone: "+998692556677", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      {
+        nameUz: "Zaamin tuman kasalxonasi", 
+        nameRu: "Зааминская районная больница", 
+        nameEn: "Zaamin District Hospital",
+        name: "Zaamin District Hospital",
+        addressUz: "Markaziy ko'cha, 12, Zaamin", 
+        addressRu: "Центральная ул., 12, Заамин", 
+        addressEn: "Central Street, 12, Zaamin",
+        address: "Central Street, 12, Zaamin",
+        latitude: 39.9500, longitude: 68.4000, region: "jizzax", type: "hospital",
+        phone: "+998723445566", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Forish tuman poliklinikasi", 
+        nameRu: "Фаришская районная поликлиника", 
+        nameEn: "Forish District Polyclinic",
+        name: "Forish District Polyclinic",
+        addressUz: "Yoshlik ko'chasi, 8, Forish", 
+        addressRu: "ул. Ёшлик, 8, Фариш", 
+        addressEn: "Yoshlik Street, 8, Forish",
+        address: "Yoshlik Street, 8, Forish",
+        latitude: 40.3800, longitude: 67.6000, region: "jizzax", type: "clinic",
+        phone: "+998723556677", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      {
+        nameUz: "Kattaqo'rg'on shahar kasalxonasi", 
+        nameRu: "Каттакурганская городская больница", 
+        nameEn: "Kattakurgan City Hospital",
+        name: "Kattakurgan City Hospital",
+        addressUz: "Istiqlol ko'chasi, 25, Kattaqo'rg'on", 
+        addressRu: "ул. Истиклол, 25, Каттакурган", 
+        addressEn: "Istiqlol Street, 25, Kattakurgan",
+        address: "Istiqlol Street, 25, Kattakurgan",
+        latitude: 39.9000, longitude: 66.7500, region: "samarqand", type: "hospital",
+        phone: "+998662334455", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Pastdarg'om tuman poliklinikasi", 
+        nameRu: "Пастдаргомская районная поликлиника", 
+        nameEn: "Pastdarg'om District Polyclinic",
+        name: "Pastdarg'om District Polyclinic",
+        addressUz: "Navoiy ko'chasi, 14, Pastdarg'om", 
+        addressRu: "ул. Навои, 14, Пастдаргом", 
+        addressEn: "Navoiy Street, 14, Pastdarg'om",
+        address: "Navoiy Street, 14, Pastdarg'om",
+        latitude: 39.3500, longitude: 66.7800, region: "samarqand", type: "clinic",
+        phone: "+998662445566", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      {
+        nameUz: "Bayaut tuman kasalxonasi", 
+        nameRu: "Баяутская районная больница", 
+        nameEn: "Bayaut District Hospital",
+        name: "Bayaut District Hospital",
+        addressUz: "Markaziy ko'cha, 6, Bayaut", 
+        addressRu: "Центральная ул., 6, Баяут", 
+        addressEn: "Central Street, 6, Bayaut",
+        address: "Central Street, 6, Bayaut",
+        latitude: 40.9000, longitude: 68.2000, region: "sirdaryo", type: "hospital",
+        phone: "+998672334455", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Mirzaobod tuman poliklinikasi", 
+        nameRu: "Мирзаабадская районная поликлиника", 
+        nameEn: "Mirzaobod District Polyclinic",
+        name: "Mirzaobod District Polyclinic",
+        addressUz: "Sharq ko'chasi, 10, Mirzaobod", 
+        addressRu: "ул. Шарк, 10, Мирзаабад", 
+        addressEn: "Sharq Street, 10, Mirzaobod",
+        address: "Sharq Street, 10, Mirzaobod",
+        latitude: 40.6500, longitude: 68.8000, region: "sirdaryo", type: "clinic",
+        phone: "+998672445566", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
+      },
+
+      {
+        nameUz: "Shahrisabz shahar kasalxonasi", 
+        nameRu: "Шахрисабзская городская больница", 
+        nameEn: "Shahrisabz City Hospital",
+        name: "Shahrisabz City Hospital",
+        addressUz: "Amir Temur ko'chasi, 12, Shahrisabz", 
+        addressRu: "ул. Амира Тимура, 12, Шахрисабз", 
+        addressEn: "Amir Temur Street, 12, Shahrisabz",
+        address: "Amir Temur Street, 12, Shahrisabz",
+        latitude: 39.0500, longitude: 66.8300, region: "qashqadaryo", type: "hospital",
+        phone: "+998753334455", isOpen24Hours: "false", openingHours: "08:00-18:00", status: "open"
+      },
+      {
+        nameUz: "Kitob tuman poliklinikasi", 
+        nameRu: "Китабская районная поликлиника", 
+        nameEn: "Kitob District Polyclinic",
+        name: "Kitob District Polyclinic",
+        addressUz: "Guliston ko'chasi, 16, Kitob", 
+        addressRu: "ул. Гулистон, 16, Китаб", 
+        addressEn: "Guliston Street, 16, Kitob",
+        address: "Guliston Street, 16, Kitob",
+        latitude: 39.1800, longitude: 66.8800, region: "qashqadaryo", type: "clinic",
+        phone: "+998753445566", isOpen24Hours: "false", openingHours: "08:00-17:00", status: "open"
       }
     ];
 
