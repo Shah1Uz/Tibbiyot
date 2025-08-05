@@ -1,0 +1,62 @@
+Siz sun’iy intellektga asoslangan mobil ilova yaratuvchisiz. Quyidagi funksionalni bajaring:
+
+Ilova foydalanuvchiga O‘zbekiston hududidagi eng yaqin banisalarni topishga yordam beradi. Ilova 3 tilda ishlashi kerak: 🇺🇿 O‘zbek tili, 🇷🇺 Rus tili, 🇬🇧 Ingliz tili.
+
+1. Ilova ochilganda foydalanuvchiga til tanlash oynasi chiqsin:
+   - 🇺🇿 “O‘zbek tili”
+   - 🇷🇺 “Русский язык”
+   - 🇬🇧 “English language”
+
+2. Foydalanuvchi tanlagan tilga qarab butun interfeys shu tilda ishlaydi.
+
+3. Keyingi ekranda foydalanuvchidan **joylashuvga ruxsat** so‘ralsin:
+   - Agar ruxsat bermasa: “Joylashuvga ruxsat bermasangiz, yaqin atrofdagi banisalarni ko‘ra olmaysiz.” (har bir tilga tarjima qilingan bo‘lsin)
+   - Ruxsat berilsa, foydalanuvchining joriy geolokatsiyasi aniqlansin.
+
+4. Joylashuv aniqlangach, ilova eng yaqin 10 ta banisani ro‘yxat ko‘rinishida chiqarsin:
+   - Har bir banisa uchun:
+     - Nomi
+     - Manzili
+     - Masofa (metr yoki kilometr)
+     - “Yo‘l ko‘rsat” tugmasi (Google Maps orqali navigatsiya ochilsin)
+
+5. Foydalanuvchi boshqa viloyat/shahar tanlasa, o‘sha hududdagi banisalar chiqsin.
+
+6. Ilova interfeysi har doim foydalanuvchi tanlagan tilga mos matnlar bilan ishlaydi:
+   - Masalan:
+     - O‘zbekcha: “Sizga eng yaqin banisalar”
+     - Ruscha: “Ближайшие бани для вас”
+     - Inglizcha: “Bathhouses near you”
+
+7. Dizayn: Oddiy, zamonaviy va minimal bo‘lishi kerak. Harakatlar maksimal 1–2 bosqichda bajarilsin.
+
+8. Ilova **offline ishlamaydi**. Banisalar haqidagi ma’lumotlar **onlayn API yoki real vaqt bazadan** olinadi. Test uchun mock ma’lumotlardan foydalanish mumkin.
+
+9. Yuklanish vaqtida tilga mos holda “Qidirilmoqda... / Идет поиск... / Searching...” animatsiyasi ko‘rsatiladi.
+
+10. Agar foydalanuvchi O‘zbekiston tashqarisida bo‘lsa, quyidagi xabar chiqsin:
+   - O‘zbekcha: “Ilova faqat O‘zbekiston hududida ishlaydi.”
+   - Ruscha: “Приложение работает только на территории Узбекистана.”
+   - Inglizcha: “This app works only within Uzbekistan.”    Shu promptga barcha banisalarni stomatalogiya qanaqa bo'lsa hammasni qo'sh 12 ta viloyat hammasi Andijon viloyati
+
+Buxoro viloyati
+
+Farg‘ona viloyati
+
+Jizzax viloyati
+
+Xorazm viloyati
+
+Namangan viloyati
+
+Navoiy viloyati
+
+Qashqadaryo viloyati
+
+Samarqand viloyati
+
+Sirdaryo viloyati
+
+Surxondaryo viloyati
+
+Toshkent viloyati qo'shilsin keyn ilovada qora oq fon bo'lsin ilova nomi tibbiyot bo'lsin
