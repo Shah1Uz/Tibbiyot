@@ -51,78 +51,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Phone verification routes
-  app.post('/api/auth/phone/send-code', async (req, res) => {
-    try {
-      const phoneSchema = z.object({
-        phoneNumber: z.string().regex(/^\+998\d{9}$/, "Invalid Uzbek phone number format")
-      });
-      
-      const { phoneNumber } = phoneSchema.parse(req.body);
-      
-      // Generate random 6-digit code
-      const verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
-      
-      // Create verification record (expires in 10 minutes)
-      const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
-      
-      await storage.createPhoneVerification({
-        phoneNumber,
-        verificationCode,
-        expiresAt,
-        isVerified: "false"
-      });
-      
-      // In a real app, you would send the SMS here
-      // For demo purposes, we'll return the code (remove this in production)
-      res.json({ 
-        message: "Verification code sent", 
-        // Remove this line in production:
-        code: verificationCode 
-      });
-      
-    } catch (error) {
-      console.error("Error sending verification code:", error);
-      res.status(400).json({ message: "Failed to send verification code" });
-    }
-  });
 
-  app.post('/api/auth/phone/verify', async (req, res) => {
-    try {
-      const verifySchema = z.object({
-        phoneNumber: z.string().regex(/^\+998\d{9}$/, "Invalid Uzbek phone number format"),
-        code: z.string().length(6, "Verification code must be 6 digits")
-      });
-      
-      const { phoneNumber, code } = verifySchema.parse(req.body);
-      
-      const isValid = await storage.verifyPhoneCode(phoneNumber, code);
-      
-      if (isValid) {
-        // Create or get user
-        const user = await storage.createUserFromPhone(phoneNumber);
-        
-        // Create session (simplified for demo)
-        req.session.userId = user.id;
-        req.session.authMethod = "phone";
-        
-        res.json({ 
-          message: "Phone verified successfully", 
-          user: {
-            id: user.id,
-            phoneNumber: user.phoneNumber,
-            authMethod: user.authMethod
-          }
-        });
-      } else {
-        res.status(400).json({ message: "Invalid or expired verification code" });
-      }
-      
-    } catch (error) {
-      console.error("Error verifying phone code:", error);
-      res.status(400).json({ message: "Failed to verify phone code" });
-    }
-  });
   
   // Get all regions
   app.get('/api/regions', async (req, res) => {

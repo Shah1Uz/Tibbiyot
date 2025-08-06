@@ -37,18 +37,18 @@ Preferred communication style: Simple, everyday language.
 
 ### User Experience Flow
 1. Language selection with persistent storage
-2. **User authentication via Google or Uzbek phone number** (newly added)
+2. **Streamlined Google authentication** (simplified for better UX)
 3. Location permission request with fallback options
 4. Automatic nearby facility discovery or manual region selection
 5. Facility list display with distance, status, and navigation options
 6. External map navigation integration
 
-### Authentication System (Added January 2025)
-- **Google OAuth Integration**: Secure login through Replit Auth OpenID Connect
-- **Phone Number Authentication**: SMS verification for Uzbek phone numbers (+998 format)
-- **Dual Authentication Methods**: Users can choose Google or phone number registration
+### Authentication System (Updated January 2025)
+- **Google OAuth Integration**: Streamlined login through Replit Auth OpenID Connect
+- **Simplified Authentication**: Google-only login for better user experience
 - **Session Management**: Secure session storage with PostgreSQL backend
-- **Trilingual Auth UI**: Authentication screens support all three languages (Uzbek, Russian, English)
+- **Trilingual Auth UI**: Beautiful authentication screen supporting all three languages (Uzbek, Russian, English)
+- **User Flow**: Language selection → Google authentication → location permission → medical facilities
 
 ## External Dependencies
 

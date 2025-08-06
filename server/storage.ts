@@ -4,9 +4,7 @@ import {
   type Region, 
   type InsertRegion,
   type User,
-  type UpsertUser,
-  type PhoneVerification,
-  type InsertPhoneVerification
+  type UpsertUser
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -23,25 +21,16 @@ export interface IStorage {
   // User authentication operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
-  
-  // Phone verification operations
-  createPhoneVerification(verification: InsertPhoneVerification): Promise<PhoneVerification>;
-  getPhoneVerification(phoneNumber: string): Promise<PhoneVerification | undefined>;
-  verifyPhoneCode(phoneNumber: string, code: string): Promise<boolean>;
-  createUserFromPhone(phoneNumber: string): Promise<User>;
 }
 
 export class MemStorage implements IStorage {
   private medicalFacilities: Map<string, MedicalFacility>;
   private regions: Map<string, Region>;
   private users: Map<string, User>;
-  private phoneVerifications: Map<string, PhoneVerification>;
-
   constructor() {
     this.medicalFacilities = new Map();
     this.regions = new Map();
     this.users = new Map();
-    this.phoneVerifications = new Map();
     this.initializeData();
   }
 
@@ -796,59 +785,6 @@ export class MemStorage implements IStorage {
     return user;
   }
 
-  // Phone verification operations
-  async createPhoneVerification(verification: InsertPhoneVerification): Promise<PhoneVerification> {
-    const id = randomUUID();
-    const phoneVerification: PhoneVerification = {
-      id,
-      phoneNumber: verification.phoneNumber,
-      verificationCode: verification.verificationCode,
-      isVerified: verification.isVerified || "false",
-      expiresAt: verification.expiresAt,
-      createdAt: new Date(),
-    };
-    this.phoneVerifications.set(id, phoneVerification);
-    return phoneVerification;
-  }
-
-  async getPhoneVerification(phoneNumber: string): Promise<PhoneVerification | undefined> {
-    for (const verification of this.phoneVerifications.values()) {
-      if (verification.phoneNumber === phoneNumber && verification.isVerified === "false") {
-        return verification;
-      }
-    }
-    return undefined;
-  }
-
-  async verifyPhoneCode(phoneNumber: string, code: string): Promise<boolean> {
-    const verification = await this.getPhoneVerification(phoneNumber);
-    
-    if (!verification) return false;
-    
-    // Check if code matches and hasn't expired
-    const now = new Date();
-    if (verification.verificationCode === code && verification.expiresAt > now) {
-      // Mark as verified
-      verification.isVerified = "true";
-      this.phoneVerifications.set(verification.id, verification);
-      return true;
-    }
-    
-    return false;
-  }
-
-  async createUserFromPhone(phoneNumber: string): Promise<User> {
-    const userData: UpsertUser = {
-      phoneNumber,
-      authMethod: "phone",
-      email: null,
-      firstName: null,
-      lastName: null,
-      profileImageUrl: null,
-    };
-    
-    return await this.upsertUser(userData);
-  }
 }
 
 export const storage = new MemStorage();
