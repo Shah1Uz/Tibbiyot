@@ -1,4 +1,13 @@
-import { type MedicalFacility, type InsertMedicalFacility, type Region, type InsertRegion } from "@shared/schema";
+import { 
+  type MedicalFacility, 
+  type InsertMedicalFacility, 
+  type Region, 
+  type InsertRegion,
+  type User,
+  type UpsertUser,
+  type PhoneVerification,
+  type InsertPhoneVerification
+} from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -10,15 +19,29 @@ export interface IStorage {
   // Regions
   getRegions(): Promise<Region[]>;
   createRegion(region: InsertRegion): Promise<Region>;
+  
+  // User authentication operations (required for Replit Auth)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  
+  // Phone verification operations
+  createPhoneVerification(verification: InsertPhoneVerification): Promise<PhoneVerification>;
+  getPhoneVerification(phoneNumber: string): Promise<PhoneVerification | undefined>;
+  verifyPhoneCode(phoneNumber: string, code: string): Promise<boolean>;
+  createUserFromPhone(phoneNumber: string): Promise<User>;
 }
 
 export class MemStorage implements IStorage {
   private medicalFacilities: Map<string, MedicalFacility>;
   private regions: Map<string, Region>;
+  private users: Map<string, User>;
+  private phoneVerifications: Map<string, PhoneVerification>;
 
   constructor() {
     this.medicalFacilities = new Map();
     this.regions = new Map();
+    this.users = new Map();
+    this.phoneVerifications = new Map();
     this.initializeData();
   }
 
@@ -748,6 +771,83 @@ export class MemStorage implements IStorage {
     const region: Region = { ...insertRegion };
     this.regions.set(region.id, region);
     return region;
+  }
+
+  // User authentication operations (required for Replit Auth)
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const id = userData.id || randomUUID();
+    const now = new Date();
+    const user: User = {
+      id,
+      email: userData.email || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      profileImageUrl: userData.profileImageUrl || null,
+      phoneNumber: userData.phoneNumber || null,
+      authMethod: userData.authMethod || "replit",
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.users.set(id, user);
+    return user;
+  }
+
+  // Phone verification operations
+  async createPhoneVerification(verification: InsertPhoneVerification): Promise<PhoneVerification> {
+    const id = randomUUID();
+    const phoneVerification: PhoneVerification = {
+      id,
+      phoneNumber: verification.phoneNumber,
+      verificationCode: verification.verificationCode,
+      isVerified: verification.isVerified || "false",
+      expiresAt: verification.expiresAt,
+      createdAt: new Date(),
+    };
+    this.phoneVerifications.set(id, phoneVerification);
+    return phoneVerification;
+  }
+
+  async getPhoneVerification(phoneNumber: string): Promise<PhoneVerification | undefined> {
+    for (const verification of this.phoneVerifications.values()) {
+      if (verification.phoneNumber === phoneNumber && verification.isVerified === "false") {
+        return verification;
+      }
+    }
+    return undefined;
+  }
+
+  async verifyPhoneCode(phoneNumber: string, code: string): Promise<boolean> {
+    const verification = await this.getPhoneVerification(phoneNumber);
+    
+    if (!verification) return false;
+    
+    // Check if code matches and hasn't expired
+    const now = new Date();
+    if (verification.verificationCode === code && verification.expiresAt > now) {
+      // Mark as verified
+      verification.isVerified = "true";
+      this.phoneVerifications.set(verification.id, verification);
+      return true;
+    }
+    
+    return false;
+  }
+
+  async createUserFromPhone(phoneNumber: string): Promise<User> {
+    const userData: UpsertUser = {
+      phoneNumber,
+      authMethod: "phone",
+      email: null,
+      firstName: null,
+      lastName: null,
+      profileImageUrl: null,
+    };
+    
+    return await this.upsertUser(userData);
   }
 }
 

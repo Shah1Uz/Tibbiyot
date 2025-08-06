@@ -53,7 +53,35 @@ export const translations = {
 
     // Distance
     meters: "m",
-    kilometers: "km"
+    kilometers: "km",
+
+    // Authentication
+    welcome: "Xush kelibsiz",
+    login_to_continue: "Davom etish uchun tizimga kiring",
+    phone: "Telefon",
+    secure_google_login: "Google orqali xavfsiz kirish",
+    continue_with_google: "Google orqali davom etish",
+    uzbek_phone_verification: "O'zbek telefon raqami orqali tasdiqlash",
+    phone_number: "Telefon raqami",
+    phone_format_hint: "+998 bilan boshlangan 13 raqamli format",
+    send_verification_code: "Tasdiqlash kodini yuborish",
+    sending: "Yuborilmoqda...",
+    verification_code_sent: "Tasdiqlash kodi yuborildi",
+    check_sms_for_code: "SMS orqali kelgan kodni tekshiring",
+    code_sent_to: "Kod yuborildi:",
+    verification_code: "Tasdiqlash kodi",
+    verify_code: "Kodni tasdiqlash",
+    verifying: "Tasdiqlanmoqda...",
+    back: "Orqaga",
+    login_successful: "Muvaffaqiyatli kirildi",
+    welcome_to_app: "Ilovaga xush kelibsiz",
+    verification_failed: "Tasdiqlash muvaffaqiyatsiz",
+    invalid_phone: "Noto'g'ri telefon raqami",
+    phone_format_error: "Telefon raqami +998901234567 formatida bo'lishi kerak",
+    invalid_code: "Noto'g'ri kod",
+    code_6_digits: "Kod 6 ta raqamdan iborat bo'lishi kerak",
+    logout: "Chiqish",
+    profile: "Profil"
   },
   
   ru: {
@@ -108,7 +136,35 @@ export const translations = {
 
     // Distance
     meters: "м",
-    kilometers: "км"
+    kilometers: "км",
+
+    // Authentication
+    welcome: "Добро пожаловать",
+    login_to_continue: "Войдите в систему, чтобы продолжить",
+    phone: "Телефон",
+    secure_google_login: "Безопасный вход через Google",
+    continue_with_google: "Продолжить с Google",
+    uzbek_phone_verification: "Подтверждение по узбекскому номеру телефона",
+    phone_number: "Номер телефона",
+    phone_format_hint: "13-значный формат, начинающийся с +998",
+    send_verification_code: "Отправить код подтверждения",
+    sending: "Отправка...",
+    verification_code_sent: "Код подтверждения отправлен",
+    check_sms_for_code: "Проверьте код в SMS",
+    code_sent_to: "Код отправлен на:",
+    verification_code: "Код подтверждения",
+    verify_code: "Подтвердить код",
+    verifying: "Подтверждение...",
+    back: "Назад",
+    login_successful: "Успешный вход",
+    welcome_to_app: "Добро пожаловать в приложение",
+    verification_failed: "Ошибка подтверждения",
+    invalid_phone: "Неверный номер телефона",
+    phone_format_error: "Номер телефона должен быть в формате +998901234567",
+    invalid_code: "Неверный код",
+    code_6_digits: "Код должен состоять из 6 цифр",
+    logout: "Выйти",
+    profile: "Профиль"
   },
 
   en: {
@@ -163,7 +219,35 @@ export const translations = {
 
     // Distance
     meters: "m",
-    kilometers: "km"
+    kilometers: "km",
+
+    // Authentication
+    welcome: "Welcome",
+    login_to_continue: "Log in to continue",
+    phone: "Phone",
+    secure_google_login: "Secure login with Google",
+    continue_with_google: "Continue with Google",
+    uzbek_phone_verification: "Uzbek phone number verification",
+    phone_number: "Phone number",
+    phone_format_hint: "13-digit format starting with +998",
+    send_verification_code: "Send verification code",
+    sending: "Sending...",
+    verification_code_sent: "Verification code sent",
+    check_sms_for_code: "Check your SMS for the code",
+    code_sent_to: "Code sent to:",
+    verification_code: "Verification code",
+    verify_code: "Verify code",
+    verifying: "Verifying...",
+    back: "Back",
+    login_successful: "Login successful",
+    welcome_to_app: "Welcome to the app",
+    verification_failed: "Verification failed",
+    invalid_phone: "Invalid phone number",
+    phone_format_error: "Phone number must be in format +998901234567",
+    invalid_code: "Invalid code",
+    code_6_digits: "Code must be 6 digits",
+    logout: "Logout",
+    profile: "Profile"
   }
 };
 

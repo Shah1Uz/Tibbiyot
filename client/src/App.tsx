@@ -5,28 +5,35 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from '@/hooks/use-language';
 import { useGeolocation } from '@/hooks/use-geolocation';
+import { useAuth } from '@/hooks/useAuth';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import LanguageSelector from '@/pages/language-selector';
 import LocationPermission from '@/pages/location-permission';
+import AuthPage from '@/pages/auth';
 import MainApp from '@/pages/main-app';
 import LoadingScreen from '@/components/loading-screen';
 import { AlertCircle } from 'lucide-react';
 
-type AppState = 'language-selection' | 'location-permission' | 'loading' | 'main-app' | 'location-denied';
+type AppState = 'language-selection' | 'authentication' | 'location-permission' | 'loading' | 'main-app' | 'location-denied';
 
 function AppContent() {
   const [appState, setAppState] = useState<AppState>('language-selection');
   const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const { coordinates, error: locationError, loading: locationLoading, getCurrentPosition } = useGeolocation();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
 
   // Check if language was previously selected
   useEffect(() => {
     const savedLanguage = localStorage.getItem('tibbiyot-language');
-    if (savedLanguage) {
-      setAppState('location-permission');
+    if (savedLanguage && !authLoading) {
+      if (isAuthenticated) {
+        setAppState('location-permission');
+      } else {
+        setAppState('authentication');
+      }
     }
-  }, []);
+  }, [isAuthenticated, authLoading]);
 
   // Handle location coordinates update
   useEffect(() => {
@@ -44,6 +51,16 @@ function AppContent() {
   }, [locationError]);
 
   const handleLanguageSelected = () => {
+    if (!authLoading) {
+      if (isAuthenticated) {
+        setAppState('location-permission');
+      } else {
+        setAppState('authentication');
+      }
+    }
+  };
+
+  const handleAuthCompleted = () => {
     setAppState('location-permission');
   };
 
@@ -68,6 +85,9 @@ function AppContent() {
     switch (appState) {
       case 'language-selection':
         return <LanguageSelector onLanguageSelected={handleLanguageSelected} />;
+      
+      case 'authentication':
+        return <AuthPage />;
       
       case 'location-permission':
         return (

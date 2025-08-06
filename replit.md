@@ -37,10 +37,18 @@ Preferred communication style: Simple, everyday language.
 
 ### User Experience Flow
 1. Language selection with persistent storage
-2. Location permission request with fallback options
-3. Automatic nearby facility discovery or manual region selection
-4. Facility list display with distance, status, and navigation options
-5. External map navigation integration
+2. **User authentication via Google or Uzbek phone number** (newly added)
+3. Location permission request with fallback options
+4. Automatic nearby facility discovery or manual region selection
+5. Facility list display with distance, status, and navigation options
+6. External map navigation integration
+
+### Authentication System (Added January 2025)
+- **Google OAuth Integration**: Secure login through Replit Auth OpenID Connect
+- **Phone Number Authentication**: SMS verification for Uzbek phone numbers (+998 format)
+- **Dual Authentication Methods**: Users can choose Google or phone number registration
+- **Session Management**: Secure session storage with PostgreSQL backend
+- **Trilingual Auth UI**: Authentication screens support all three languages (Uzbek, Russian, English)
 
 ## External Dependencies
 
