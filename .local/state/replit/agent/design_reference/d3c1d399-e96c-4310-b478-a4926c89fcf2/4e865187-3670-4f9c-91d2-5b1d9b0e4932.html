@@ -1,0 +1,494 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tibbiyot - Medical Facilities Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'medical-black': '#000000',
+                        'medical-white': '#FFFFFF',
+                        'medical-gray': '#6B7280',
+                        'medical-light': '#F9FAFB',
+                        'medical-border': '#E5E7EB',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .loading-dots::after { content: ''; animation: dots 1.5s infinite; }
+        @keyframes dots { 0%, 20% { content: ''; } 40% { content: '.'; } 60% { content: '..'; } 80%, 100% { content: '...'; } }
+    </style>
+</head>
+<body class="bg-medical-light text-gray-900 font-inter min-h-screen">
+    
+    <!-- Language Selection Screen -->
+    <!-- @COMPONENT: LanguageSelector -->
+    <div id="languageScreen" class="fade-in min-h-screen bg-medical-white flex flex-col items-center justify-center p-6">
+        <div class="text-center mb-12">
+            <i class="fas fa-hospital text-6xl text-medical-black mb-6"></i>
+            <h1 class="text-3xl font-bold text-medical-black mb-2">Tibbiyot</h1>
+            <p class="text-medical-gray text-lg">Medical Facilities Finder</p>
+        </div>
+        
+        <div class="w-full max-w-sm space-y-4">
+            <h2 class="text-xl font-semibold text-center mb-6">Choose Language</h2>
+            
+            <button onclick="selectLanguage('uz')" class="w-full bg-medical-black text-medical-white py-4 px-6 rounded-xl font-medium text-lg hover:bg-gray-800 transition-colors flex items-center justify-center gap-3">
+                <span class="text-2xl">🇺🇿</span>
+                O'zbek tili
+            </button>
+            
+            <button onclick="selectLanguage('ru')" class="w-full bg-medical-white text-medical-black border-2 border-medical-black py-4 px-6 rounded-xl font-medium text-lg hover:bg-gray-50 transition-colors flex items-center justify-center gap-3">
+                <span class="text-2xl">🇷🇺</span>
+                Русский язык
+            </button>
+            
+            <button onclick="selectLanguage('en')" class="w-full bg-medical-white text-medical-black border-2 border-medical-border py-4 px-6 rounded-xl font-medium text-lg hover:bg-gray-50 transition-colors flex items-center justify-center gap-3">
+                <span class="text-2xl">🇬🇧</span>
+                English language
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LanguageSelector -->
+
+    <!-- Location Permission Screen -->
+    <!-- @COMPONENT: LocationPermission -->
+    <div id="locationScreen" class="hidden fade-in min-h-screen bg-medical-white flex flex-col items-center justify-center p-6">
+        <div class="text-center mb-8">
+            <i class="fas fa-map-marker-alt text-6xl text-medical-black mb-6"></i>
+            <h2 class="text-2xl font-bold text-medical-black mb-4" data-bind="locationTitle">Location Access</h2>
+            <p class="text-medical-gray text-lg leading-relaxed" data-bind="locationDescription">
+                We need access to your location to find the nearest medical facilities around you.
+            </p>
+        </div>
+        
+        <div class="w-full max-w-sm space-y-4">
+            <button onclick="requestLocation()" class="w-full bg-medical-black text-medical-white py-4 px-6 rounded-xl font-medium text-lg hover:bg-gray-800 transition-colors">
+                <i class="fas fa-location-arrow mr-2"></i>
+                <span data-bind="allowLocationBtn">Allow Location</span>
+            </button>
+            
+            <button onclick="showLocationDenied()" class="w-full bg-medical-white text-medical-black border-2 border-medical-border py-4 px-6 rounded-xl font-medium text-lg hover:bg-gray-50 transition-colors">
+                <span data-bind="denyLocationBtn">Continue without location</span>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LocationPermission -->
+
+    <!-- Loading Screen -->
+    <!-- @COMPONENT: LoadingScreen -->
+    <div id="loadingScreen" class="hidden fade-in min-h-screen bg-medical-white flex flex-col items-center justify-center p-6">
+        <div class="text-center">
+            <div class="relative">
+                <i class="fas fa-hospital text-6xl text-medical-black mb-6 animate-pulse"></i>
+                <div class="absolute -top-2 -right-2 w-4 h-4 bg-medical-black rounded-full animate-ping"></div>
+            </div>
+            <h2 class="text-xl font-semibold text-medical-black mb-4 loading-dots" data-bind="loadingText">Searching</h2>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LoadingScreen -->
+
+    <!-- Main App Screen -->
+    <!-- @COMPONENT: MainApp -->
+    <div id="mainScreen" class="hidden fade-in min-h-screen bg-medical-light">
+        <!-- Header -->
+        <header class="bg-medical-white shadow-sm border-b border-medical-border p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-hospital text-2xl text-medical-black"></i>
+                    <h1 class="text-xl font-bold text-medical-black">Tibbiyot</h1>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="showLanguageSelector()" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-globe text-medical-gray"></i>
+                    </button>
+                    <button onclick="showRegionSelector()" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-map text-medical-gray"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Current Location -->
+        <div class="bg-medical-white p-4 border-b border-medical-border">
+            <div class="flex items-center gap-2 text-medical-gray">
+                <i class="fas fa-map-marker-alt"></i>
+                <span class="text-sm" data-bind="currentLocation">Tashkent, Uzbekistan</span>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="p-4">
+            <h2 class="text-lg font-semibold text-medical-black mb-4" data-bind="nearestFacilities">Nearest Medical Facilities</h2>
+            
+            <!-- @MAP: facilities.map(facility => ( -->
+            <div class="space-y-3">
+                <!-- Facility Card 1 -->
+                <div class="bg-medical-white rounded-xl p-4 shadow-sm border border-medical-border" data-mock="true">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-medical-black mb-1" data-bind="facility.name">Republican Research Center of Emergency Medicine</h3>
+                            <p class="text-medical-gray text-sm mb-2" data-bind="facility.address">Farkhod Street, 2, Tashkent</p>
+                            <div class="flex items-center gap-4 text-sm">
+                                <span class="flex items-center gap-1 text-medical-gray">
+                                    <i class="fas fa-route"></i>
+                                    <span data-bind="facility.distance">1.2 km</span>
+                                </span>
+                                <span class="flex items-center gap-1 text-green-600">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-bind="facility.status">Open 24/7</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="openNavigation()" class="bg-medical-black text-medical-white p-2 rounded-lg hover:bg-gray-800 transition-colors ml-3" data-event="click:handleNavigation">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 2 -->
+                <div class="bg-medical-white rounded-xl p-4 shadow-sm border border-medical-border" data-mock="true">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-medical-black mb-1" data-bind="facility.name">Tashkent Medical Academy Clinic</h3>
+                            <p class="text-medical-gray text-sm mb-2" data-bind="facility.address">Farobiy Street, 2, Tashkent</p>
+                            <div class="flex items-center gap-4 text-sm">
+                                <span class="flex items-center gap-1 text-medical-gray">
+                                    <i class="fas fa-route"></i>
+                                    <span data-bind="facility.distance">2.8 km</span>
+                                </span>
+                                <span class="flex items-center gap-1 text-amber-600">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-bind="facility.status">Closes at 18:00</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="openNavigation()" class="bg-medical-black text-medical-white p-2 rounded-lg hover:bg-gray-800 transition-colors ml-3" data-event="click:handleNavigation">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 3 -->
+                <div class="bg-medical-white rounded-xl p-4 shadow-sm border border-medical-border" data-mock="true">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-medical-black mb-1" data-bind="facility.name">City Clinical Hospital #1</h3>
+                            <p class="text-medical-gray text-sm mb-2" data-bind="facility.address">Amir Temur Avenue, 28, Tashkent</p>
+                            <div class="flex items-center gap-4 text-sm">
+                                <span class="flex items-center gap-1 text-medical-gray">
+                                    <i class="fas fa-route"></i>
+                                    <span data-bind="facility.distance">3.5 km</span>
+                                </span>
+                                <span class="flex items-center gap-1 text-green-600">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-bind="facility.status">Open now</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="openNavigation()" class="bg-medical-black text-medical-white p-2 rounded-lg hover:bg-gray-800 transition-colors ml-3" data-event="click:handleNavigation">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 4 -->
+                <div class="bg-medical-white rounded-xl p-4 shadow-sm border border-medical-border" data-mock="true">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-medical-black mb-1" data-bind="facility.name">Children's Medical Center</h3>
+                            <p class="text-medical-gray text-sm mb-2" data-bind="facility.address">Navoi Street, 45, Tashkent</p>
+                            <div class="flex items-center gap-4 text-sm">
+                                <span class="flex items-center gap-1 text-medical-gray">
+                                    <i class="fas fa-route"></i>
+                                    <span data-bind="facility.distance">4.1 km</span>
+                                </span>
+                                <span class="flex items-center gap-1 text-red-600">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-bind="facility.status">Closed</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="openNavigation()" class="bg-medical-black text-medical-white p-2 rounded-lg hover:bg-gray-800 transition-colors ml-3" data-event="click:handleNavigation">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 5 -->
+                <div class="bg-medical-white rounded-xl p-4 shadow-sm border border-medical-border" data-mock="true">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-medical-black mb-1" data-bind="facility.name">National Cancer Research Center</h3>
+                            <p class="text-medical-gray text-sm mb-2" data-bind="facility.address">Farobiy Street, 383, Tashkent</p>
+                            <div class="flex items-center gap-4 text-sm">
+                                <span class="flex items-center gap-1 text-medical-gray">
+                                    <i class="fas fa-route"></i>
+                                    <span data-bind="facility.distance">5.2 km</span>
+                                </span>
+                                <span class="flex items-center gap-1 text-green-600">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-bind="facility.status">Open now</span>
+                                </span>
+                            </div>
+                        </div>
+                        <button onclick="openNavigation()" class="bg-medical-black text-medical-white p-2 rounded-lg hover:bg-gray-800 transition-colors ml-3" data-event="click:handleNavigation">
+                            <i class="fas fa-directions"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MainApp -->
+
+    <!-- Region Selector Modal -->
+    <!-- @COMPONENT: RegionSelector -->
+    <div id="regionModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-end justify-center z-50">
+        <div class="bg-medical-white rounded-t-2xl w-full max-w-md max-h-[80vh] overflow-hidden fade-in">
+            <div class="p-4 border-b border-medical-border">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-semibold text-medical-black" data-bind="selectRegion">Select Region</h3>
+                    <button onclick="closeRegionModal()" class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-times text-medical-gray"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 overflow-y-auto max-h-96">
+                <div class="grid grid-cols-1 gap-2">
+                    <!-- @MAP: regions.map(region => ( -->
+                    <button onclick="selectRegion('tashkent')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Toshkent viloyati
+                    </button>
+                    <button onclick="selectRegion('andijon')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Andijon viloyati
+                    </button>
+                    <button onclick="selectRegion('buxoro')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Buxoro viloyati
+                    </button>
+                    <button onclick="selectRegion('fargona')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Farg'ona viloyati
+                    </button>
+                    <button onclick="selectRegion('jizzax')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Jizzax viloyati
+                    </button>
+                    <button onclick="selectRegion('xorazm')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Xorazm viloyati
+                    </button>
+                    <button onclick="selectRegion('namangan')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Namangan viloyati
+                    </button>
+                    <button onclick="selectRegion('navoiy')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Navoiy viloyati
+                    </button>
+                    <button onclick="selectRegion('qashqadaryo')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Qashqadaryo viloyati
+                    </button>
+                    <button onclick="selectRegion('samarqand')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Samarqand viloyati
+                    </button>
+                    <button onclick="selectRegion('sirdaryo')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Sirdaryo viloyati
+                    </button>
+                    <button onclick="selectRegion('surxondaryo')" class="text-left p-3 rounded-lg hover:bg-gray-100 transition-colors" data-bind="region.name" data-mock="true">
+                        <i class="fas fa-map-marker-alt text-medical-gray mr-2"></i>
+                        Surxondaryo viloyati
+                    </button>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: RegionSelector -->
+
+    <!-- Error/Alert Modal -->
+    <!-- @COMPONENT: AlertModal -->
+    <div id="alertModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-medical-white rounded-2xl w-full max-w-sm p-6 fade-in">
+            <div class="text-center">
+                <i id="alertIcon" class="fas fa-exclamation-triangle text-4xl text-amber-500 mb-4"></i>
+                <h3 id="alertTitle" class="text-lg font-semibold text-medical-black mb-2" data-bind="alertTitle">Location Required</h3>
+                <p id="alertMessage" class="text-medical-gray mb-6" data-bind="alertMessage">
+                    Without location access, we cannot show nearby medical facilities.
+                </p>
+                <button onclick="closeAlert()" class="w-full bg-medical-black text-medical-white py-3 px-6 rounded-xl font-medium hover:bg-gray-800 transition-colors">
+                    <span data-bind="okBtn">OK</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AlertModal -->
+
+    <script>
+        // @STATE: selectedLanguage:string = 'en'
+        // @STATE: userLocation:object = null
+        // @STATE: selectedRegion:string = 'tashkent'
+        // @STATE: facilities:array = []
+
+        (function() {
+            // Mock translation data
+            const translations = {
+                uz: {
+                    locationTitle: "Joylashuvga ruxsat",
+                    locationDescription: "Eng yaqin tibbiy muassasalarni topish uchun joylashuvingizga ruxsat kerak.",
+                    allowLocationBtn: "Joylashuvga ruxsat",
+                    denyLocationBtn: "Joylashuvsiz davom etish",
+                    loadingText: "Qidirilmoqda",
+                    nearestFacilities: "Sizga eng yaqin tibbiy muassasalar",
+                    currentLocation: "Toshkent, O'zbekiston",
+                    selectRegion: "Viloyat tanlang",
+                    alertTitle: "Joylashuv kerak",
+                    alertMessage: "Joylashuvga ruxsat bermasangiz, yaqin atrofdagi tibbiy muassasalarni ko'ra olmaysiz.",
+                    okBtn: "Yaxshi",
+                    outsideUzbekistan: "Ilova faqat O'zbekiston hududida ishlaydi."
+                },
+                ru: {
+                    locationTitle: "Доступ к геолокации",
+                    locationDescription: "Нам нужен доступ к вашему местоположению, чтобы найти ближайшие медицинские учреждения.",
+                    allowLocationBtn: "Разрешить геолокацию",
+                    denyLocationBtn: "Продолжить без геолокации",
+                    loadingText: "Идет поиск",
+                    nearestFacilities: "Ближайшие медицинские учреждения",
+                    currentLocation: "Ташкент, Узбекистан",
+                    selectRegion: "Выберите область",
+                    alertTitle: "Требуется геолокация",
+                    alertMessage: "Без доступа к местоположению мы не можем показать ближайшие медицинские учреждения.",
+                    okBtn: "ОК",
+                    outsideUzbekistan: "Приложение работает только на территории Узбекистана."
+                },
+                en: {
+                    locationTitle: "Location access",
+                    locationDescription: "We need access to your location to find the nearest medical facilities around you.",
+                    allowLocationBtn: "Allow Location",
+                    denyLocationBtn: "Continue without location",
+                    loadingText: "Searching",
+                    nearestFacilities: "Nearest Medical Facilities",
+                    currentLocation: "Tashkent, Uzbekistan",
+                    selectRegion: "Select Region",
+                    alertTitle: "Location Required",
+                    alertMessage: "Without location access, we cannot show nearby medical facilities.",
+                    okBtn: "OK",
+                    outsideUzbekistan: "This app works only within Uzbekistan."
+                }
+            };
+
+            let selectedLanguage = 'en';
+
+            // Language selection
+            window.selectLanguage = function(lang) {
+                selectedLanguage = lang;
+                updateTexts();
+                showScreen('locationScreen');
+            };
+
+            // Update texts based on selected language
+            function updateTexts() {
+                const texts = translations[selectedLanguage];
+                document.querySelectorAll('[data-bind]').forEach(element => {
+                    const key = element.getAttribute('data-bind');
+                    if (texts[key]) {
+                        element.textContent = texts[key];
+                    }
+                });
+            }
+
+            // Screen management
+            function showScreen(screenId) {
+                document.querySelectorAll('[id$="Screen"], [id$="Modal"]').forEach(screen => {
+                    screen.classList.add('hidden');
+                });
+                document.getElementById(screenId).classList.remove('hidden');
+            }
+
+            // Location permission
+            window.requestLocation = function() {
+                showScreen('loadingScreen');
+                
+                // TODO: Implement actual geolocation API
+                setTimeout(() => {
+                    // Mock location success
+                    showScreen('mainScreen');
+                    updateTexts();
+                }, 2000);
+            };
+
+            window.showLocationDenied = function() {
+                showAlert('Location Required', translations[selectedLanguage].alertMessage);
+            };
+
+            // Navigation
+            window.openNavigation = function() {
+                // TODO: Implement Google Maps navigation
+                // window.open(`https://maps.google.com/maps?daddr=${facility.coordinates}`);
+                console.log('Opening navigation...');
+            };
+
+            // Region selector
+            window.showRegionSelector = function() {
+                document.getElementById('regionModal').classList.remove('hidden');
+            };
+
+            window.closeRegionModal = function() {
+                document.getElementById('regionModal').classList.add('hidden');
+            };
+
+            window.selectRegion = function(region) {
+                console.log('Selected region:', region);
+                closeRegionModal();
+                showScreen('loadingScreen');
+                
+                // TODO: Implement region-based facility loading
+                setTimeout(() => {
+                    showScreen('mainScreen');
+                }, 1500);
+            };
+
+            // Language selector
+            window.showLanguageSelector = function() {
+                showScreen('languageScreen');
+            };
+
+            // Alert modal
+            function showAlert(title, message) {
+                document.getElementById('alertTitle').textContent = title;
+                document.getElementById('alertMessage').textContent = message;
+                document.getElementById('alertModal').classList.remove('hidden');
+            }
+
+            window.closeAlert = function() {
+                document.getElementById('alertModal').classList.add('hidden');
+            };
+
+            // Initialize app
+            updateTexts();
+        })();
+    </script>
+</body>
+</html>
